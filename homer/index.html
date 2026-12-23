@@ -683,6 +683,8 @@ nav.main a.active::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .slide{transition:opacity 1.4s ease !important}
+  .progress button.current .fill{animation:fillbar 5.6s linear forwards !important}
   .reveal{opacity:1;transform:none}
 }
 </style>
@@ -1477,7 +1479,7 @@ nav.main a.active::after{transform:scaleX(1)}
   }
   function schedule(ms){
     clearTimeout(timer);
-    if (reduceMotion) return;
+    /* keep auto-advance even when PC reports prefers-reduced-motion (Windows animation effects off froze carousel); CSS still limits other motion */
     startedAt = Date.now();
     remaining = ms;
     timer = setTimeout(function(){ go(index + 1); }, ms);
@@ -1489,7 +1491,7 @@ nav.main a.active::after{transform:scaleX(1)}
     else remaining = DURATION;
   }
   function pause(){
-    if (paused || reduceMotion) return;
+    if (paused) return;
     paused = true;
     hero.classList.add("paused");
     clearTimeout(timer);
